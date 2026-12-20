@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Host Vault, Sarath’s 50th Birthday RSVPs &amp; Tribute Media</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/tokens.css?v=3">
+  <link rel="stylesheet" href="styles/base.css?v=3">
+  <link rel="stylesheet" href="styles/main.css?v=3">
+  <style>
+    /* hallmark: v2.0.0 | host vault screen styles using declared tokens */
+    .host-wrap { padding-block: var(--space-xl) var(--space-3xl); }
+    .host-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--space-lg); margin-bottom: var(--space-xl); }
+    .pin-card { max-width: 440px; padding: var(--space-xl); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); background-color: var(--color-paper-2); display: flex; flex-direction: column; gap: var(--space-md); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-md); margin-bottom: var(--space-2xl); }
+    .kpi { padding: var(--space-lg); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-inner); background-color: var(--color-paper-2); }
+    .kpi__num { display: block; font-family: var(--font-display); font-size: var(--text-display-s); color: var(--color-accent); font-variant-numeric: tabular-nums; line-height: 1; }
+    .kpi__label { display: block; margin-top: var(--space-xs); font-size: var(--text-sm); color: var(--color-muted); }
+    .table-wrap { overflow-x: auto; border-top: var(--rule-hair) solid var(--color-rule); margin-bottom: var(--space-2xl); }
+    table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+    th, td { text-align: left; padding: var(--space-md) var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-rule); vertical-align: top; }
+    th { color: var(--color-accent); font-weight: 500; white-space: nowrap; }
+    .vault-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-lg); }
+    .vault-card { padding: var(--space-sm); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-inner); background-color: var(--color-paper-2); display: flex; flex-direction: column; gap: var(--space-xs); }
+    .vault-card img, .vault-card video { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: calc(var(--radius-inner) - 4px); background-color: var(--color-paper-3); }
+    @media (max-width: 54rem) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav-bar" aria-label="Host navigation">
+      <a class="brand" href="index.html"><span>Sarath’s 50th</span></a>
+      <a class="nav-cta" href="index.html">Back to evite</a>
+    </nav>
+  </header>
+
+  <main class="container host-wrap">
+    <div class="host-top">
+      <div>
+        <h1>Host RSVP and tribute vault</h1>
+        <p class="section-head__lead">View live headcounts, export CSV, and download every guest photo and birthday video.</p>
+      </div>
+      <div class="form-actions" id="hostActions" hidden>
+        <button class="btn btn--clear" type="button" id="refreshBtn">Refresh</button>
+        <button class="btn" type="button" id="exportCsvBtn">Export CSV</button>
+      </div>
+    </div>
+
+    <form class="pin-card" id="pinForm">
+      <div class="field">
+        <label for="hostPin">Host PIN</label>
+        <input class="input" id="hostPin" type="password" placeholder="Enter your HOST_PIN" required>
+        <p class="field__help">Matches the HOST_PIN variable in your Vercel project settings.</p>
+      </div>
+      <button class="btn" type="submit">Unlock vault</button>
+      <div class="form-status" id="pinStatus" role="status" aria-live="polite"></div>
+    </form>
+
+    <div id="dashboard" hidden>
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <h2 style="margin-bottom: var(--space-md);">Guest responses</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Guest</th>
+              <th>Response</th>
+              <th>Party</th>
+              <th>Food</th>
+              <th>Contact</th>
+              <th>Travel</th>
+              <th>Toast &amp; link</th>
+            </tr>
+          </thead>
+          <tbody id="rsvpTableBody"></tbody>
+        </table>
+      </div>
+
+      <h2 style="margin-bottom: var(--space-md);">Uploaded videos and photos</h2>
+      <div class="vault-grid" id="vaultGrid"></div>
+    </div>
+  </main>
+
+  <script>
+    (() => {
+      const pinForm = document.getElementById('pinForm');
+      const hostPinInput = document.getElementById('hostPin');
+      const pinStatus = document.getElementById('pinStatus');
+      const dashboard = document.getElementById('dashboard');
+      const hostActions = document.getElementById('hostActions');
+      const kpiGrid = document.getElementById('kpiGrid');
+      const tbody = document.getElementById('rsvpTableBody');
+      const vaultGrid = document.getElementById('vaultGrid');
+      const refreshBtn = document.getElementById('refreshBtn');
+      const exportCsvBtn = document.getElementById('exportCsvBtn');
+
+      let activePin = '';
+      let currentRows = [];
+
+      function showError(msg) {
+        pinStatus.className = 'form-status is-visible is-error';
+        pinStatus.textContent = msg;
+      }
+
+      function render(rows) {
+        currentRows = rows;
+        const attending = rows.filter((r) => r.attendance === 'Yes, attending');
+        const confirmedGuests = attending.reduce((s, r) => s + (Number(r.total_guests) || 0), 0);
+        const mediaItems = [];
+        rows.forEach((r) => {
+          (r.uploaded_media || []).forEach((m) => mediaItems.push({ ...m, guest: r.full_name }));
+        });
+
+        kpiGrid.innerHTML = '';
+        [
+          [rows.length, 'Total RSVPs'],
+          [confirmedGuests, 'Confirmed guests'],
+          [mediaItems.filter((m) => m.kind === 'video').length, 'Birthday videos'],
+          [mediaItems.filter((m) => m.kind === 'photo').length, 'Uploaded photos']
+        ].forEach(([num, label]) => {
+          const div = document.createElement('div');
+          div.className = 'kpi';
+          div.innerHTML = `<span class="kpi__num">${num}</span><span class="kpi__label">${label}</span>`;
+          kpiGrid.appendChild(div);
+        });
+
+        tbody.innerHTML = '';
+        if (!rows.length) {
+          const tr = document.createElement('tr');
+          tr.innerHTML = '<td colspan="7">No RSVPs recorded yet. Share your evite link to start collecting responses.</td>';
+          tbody.appendChild(tr);
+        } else {
+          rows.forEach((r) => {
+            const tr = document.createElement('tr');
+            const cells = [
+              r.full_name,
+              r.attendance,
+              `${r.total_guests || 0} (${r.adults || 0}A, ${r.kids || 0}K)${r.guest_names ? ' ' + r.guest_names : ''}`,
+              [r.dietary, r.allergies].filter(Boolean).join(', ') || 'None',
+              [r.email, r.phone].filter(Boolean).join(', '),
+              [r.travel_flags, r.travel_note].filter(Boolean).join(', ') || 'None',
+              [r.birthday_toast, r.video_link].filter(Boolean).join(' ') || 'None'
+            ];
+            cells.forEach((val) => {
+              const td = document.createElement('td');
+              td.textContent = val;
+              tr.appendChild(td);
+            });
+            tbody.appendChild(tr);
+          });
+        }
+
+        vaultGrid.innerHTML = '';
+        if (!mediaItems.length) {
+          vaultGrid.innerHTML = '<p>No direct video or photo uploads yet. Uploaded clips and photos will appear here ready to watch and download.</p>';
+        } else {
+          mediaItems.forEach((item) => {
+            const card = document.createElement('div');
+            card.className = 'vault-card';
+            if (item.kind === 'video') {
+              const vid = document.createElement('video');
+              vid.src = item.signedUrl;
+              vid.controls = true;
+              vid.preload = 'metadata';
+              card.appendChild(vid);
+            } else {
+              const img = document.createElement('img');
+              img.src = item.signedUrl;
+              img.alt = `${item.guest} tribute photo`;
+              img.loading = 'lazy';
+              card.appendChild(img);
+            }
+            const meta = document.createElement('p');
+            meta.textContent = `${item.guest} (${item.name})`;
+            const link = document.createElement('a');
+            link.href = item.signedUrl;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            link.textContent = 'Open / Download original';
+            card.append(meta, link);
+            vaultGrid.appendChild(card);
+          });
+        }
+      }
+
+      async function loadVault() {
+        pinStatus.className = 'form-status';
+        const res = await fetch('/api/rsvps', { headers: { 'X-Host-Pin': activePin } });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          showError(data.error || 'Could not unlock host vault.');
+          return;
+        }
+        pinForm.hidden = true;
+        dashboard.hidden = false;
+        hostActions.hidden = false;
+        render(data.rsvps || []);
+      }
+
+      pinForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        activePin = hostPinInput.value.trim();
+        if (!activePin) return;
+        loadVault();
+      });
+
+      refreshBtn.addEventListener('click', loadVault);
+
+      exportCsvBtn.addEventListener('click', () => {
+        const cols = ['created_at', 'attendance', 'full_name', 'email', 'phone', 'adults', 'kids', 'total_guests', 'guest_names', 'dietary', 'allergies', 'travel_flags', 'travel_note', 'birthday_toast', 'video_link', 'video_later'];
+        const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+        const lines = [cols.join(',')].concat(currentRows.map((r) => cols.map((c) => esc(r[c])).join(',')));
+        const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'sarath-50th-rsvps.csv';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+    })();
+  </script>
+</body>
+</html>

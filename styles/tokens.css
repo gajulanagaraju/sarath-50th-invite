@@ -1,0 +1,114 @@
+/* hallmark: v2.0.0 | theme: cinema-jubilee (obsidian + champagne gold + coastal teal) | deal: manual | genre: atmospheric | posture: committed | shape: premiere-evite | hero: stage | signature: full-bleed golden-hour cinema bokeh, dual portraits of Sarath, live countdown, direct large-video and photo tribute uploader */
+/* critique: nocturnal cinema obsidian ground with high-contrast warm ivory ink and champagne gold primary controls, subtle teal rim echoes the ocean photo without purple-blue cliches */
+
+:root {
+  /* Nocturnal Cinema Surfaces (warm bronze-obsidian matching the golden-hour poster) */
+  --color-paper: oklch(10.5% 0.016 58);
+  --color-paper-2: oklch(14.2% 0.018 56);
+  --color-paper-3: oklch(18.2% 0.02 54);
+  --color-light: oklch(16% 0.018 56);
+  --color-surface-clear: oklch(12.5% 0.016 56 / 0.82);
+  --color-surface-clear-hi: oklch(13.5% 0.018 56 / 0.92);
+  --color-scrim: oklch(9% 0.015 54 / 0.86);
+  --color-scrim-soft: oklch(9% 0.015 54 / 0.42);
+  --color-gold-glow: oklch(86% 0.14 82);
+  --color-gold-mid: oklch(76% 0.14 74);
+  --color-gold-dark: oklch(60% 0.125 66);
+
+  /* Luminous Warm Ivory & Slate Ink */
+  --color-ink: oklch(95.5% 0.014 84);
+  --color-ink-2: oklch(81% 0.014 82);
+  --color-muted: oklch(64% 0.016 245);
+  --color-rule: oklch(27% 0.018 248);
+  --color-rule-2: oklch(32% 0.024 76);
+
+  /* Champagne Gold Signal & Coastal Turquoise Rim */
+  --color-accent: oklch(79% 0.128 78);
+  --color-accent-hi: oklch(84% 0.135 80);
+  --color-accent-ink: oklch(14% 0.02 68);
+  --color-accent-soft: oklch(23% 0.042 76);
+  --color-focus: oklch(84% 0.145 80);
+
+  --color-gold: oklch(79% 0.128 78);
+  --color-gold-deep: oklch(68% 0.115 74);
+  --color-gold-soft: oklch(22% 0.04 76);
+  --color-gold-rim: oklch(46% 0.075 76);
+
+  --color-teal: oklch(72% 0.11 198);
+  --color-teal-soft: oklch(21% 0.038 206);
+  --color-teal-rim: oklch(42% 0.07 204);
+
+  --color-error: oklch(72% 0.155 24);
+  --color-error-soft: oklch(22% 0.052 24);
+  --color-ok: oklch(74% 0.125 162);
+  --color-ok-soft: oklch(21% 0.045 164);
+
+  --color-fill-border: oklch(68% 0.08 76 / 0.65);
+  --color-img-rim: oklch(96% 0.014 84 / 0.14);
+
+  /* Cinema Rim Lighting & Elevation */
+  --edge-light: inset 0 1px 0 oklch(96% 0.03 82 / 0.14), inset 0 0 0 1px oklch(96% 0.02 82 / 0.07);
+  --shadow-card: 0 24px 56px -18px oklch(4% 0.01 255 / 0.72), 0 4px 12px -4px oklch(4% 0.01 255 / 0.5);
+  --shadow-card-hover: 0 28px 64px -16px oklch(4% 0.01 255 / 0.85);
+  --shadow-gold: 0 16px 40px -14px oklch(76% 0.13 78 / 0.34);
+
+  /* Typography — Editorial Cinema Serif + Clean Modern Sans */
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --display-weight: 400;
+  --tracking-display: -0.025em;
+
+  --text-statement: clamp(5.5rem, 13vw, 11rem);
+  --text-display: clamp(3rem, 5.8vw, 5.5rem);
+  --text-display-s: clamp(2.25rem, 3.8vw, 3.6rem);
+  --text-section: clamp(2.15rem, 3.5vw, 3.4rem);
+  --text-title: clamp(1.35rem, 1.7vw, 1.75rem);
+  --text-lead: clamp(1.0625rem, 1.28vw, 1.22rem);
+  --text-md: 1rem;
+  --text-sm: 0.9125rem;
+  --text-xs: 0.84rem;
+
+  /* Spacing Scale */
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 144px;
+
+  /* Layout & Grid */
+  --container: 1440px;
+  --gutter: clamp(20px, 4.2vw, 64px);
+  --gap-columns: 32px;
+  --section-gap-s: clamp(68px, 8.5vw, 116px);
+  --section-gap: clamp(80px, 10vw, 144px);
+
+  /* Radii */
+  --radius-card: 20px;
+  --radius-inner: 12px;
+  --radius-pill: 999px;
+  --radius-slot: 4px;
+  --rule-hair: 1px;
+
+  /* Motion */
+  --dur-micro: 120ms;
+  --dur-short: 240ms;
+  --dur-long: 520ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+
+  /* Z-Layers */
+  --z-base: 1;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-sticky-nav: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+}

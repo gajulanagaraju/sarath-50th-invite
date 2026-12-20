@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sarath turns fifty, 9 January 2027 in Bangalore</title>
+  <meta name="description" content="Join us in Bangalore on Saturday, 9 January 2027 to celebrate Sarath’s 50th birthday. RSVP online and upload birthday videos and favourite photos.">
+
+  <!-- Rich link preview for WhatsApp, iMessage, and social sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fifty Years of Sarath, 9 January 2027 in Bangalore">
+  <meta property="og:description" content="Hosted by Madhavi and family. Join us in Bangalore on Jan 9, 2027 to celebrate Sarath’s 50th—RSVP and share a birthday video or photo.">
+  <meta property="og:image" content="https://sarath-50th-invite.vercel.app/assets/sarath-share-poster.jpg?v=10">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles/tokens.css?v=11">
+  <link rel="stylesheet" href="styles/base.css?v=11">
+  <link rel="stylesheet" href="styles/main.css?v=11">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <canvas class="confetti-canvas" id="confetti-canvas" aria-hidden="true"></canvas>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav-bar" aria-label="Primary">
+      <a class="brand" href="#top" aria-label="Sarath 50 home">
+        <svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="1.6"></circle>
+          <path d="M16 4.5v2.5M16 25v2.5M4.5 16H7M25 16h2.5M7.9 7.9l1.8 1.8M22.3 22.3l1.8 1.8M24.1 7.9l-1.8 1.8M9.7 22.3l-1.8 1.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path>
+          <circle cx="16" cy="16" r="4" fill="currentColor"></circle>
+        </svg>
+        <span>Sarath’s 50th</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#details">The evening</a></li>
+        <li><a href="#trivia">1976 trivia</a></li>
+        <li><a href="#tribute">Tribute vault</a></li>
+        <li><a href="#travel">Travel</a></li>
+      </ul>
+
+      <a class="nav-cta" href="#rsvp">RSVP</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Section 1: Full-Bleed Double-Exposure Cinema Hero -->
+    <section class="hero" id="top" aria-labelledby="hero-heading">
+      <div class="hero__backdrop" aria-hidden="true">
+        <img
+          src="assets/sarath-cinema-hero.jpg?v=10"
+          width="1344"
+          height="756"
+          alt=""
+          fetchpriority="high"
+        >
+      </div>
+      <canvas class="cinema-canvas" data-cinema-canvas="hero" aria-hidden="true"></canvas>
+
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <h1 class="hero__title" id="hero-heading">Happy 50th birthday, Sarath.</h1>
+          <p class="hero__lead">Born 31 December 1976. Celebrating Saturday, 9 January 2027 in Bangalore, hosted with love by Madhavi and family.</p>
+
+          <div class="countdown-strip" id="countdown-strip" aria-label="Countdown to Sarath’s 50th birthday party">
+            <div class="countdown-cell">
+              <span class="countdown-cell__num" id="cd-days">--</span>
+              <span class="countdown-cell__label">Days</span>
+            </div>
+            <div class="countdown-cell">
+              <span class="countdown-cell__num" id="cd-hours">--</span>
+              <span class="countdown-cell__label">Hours</span>
+            </div>
+            <div class="countdown-cell">
+              <span class="countdown-cell__num" id="cd-mins">--</span>
+              <span class="countdown-cell__label">Mins</span>
+            </div>
+            <div class="countdown-cell">
+              <span class="countdown-cell__num" id="cd-secs">--</span>
+              <span class="countdown-cell__label">Secs</span>
+            </div>
+          </div>
+
+          <div class="hero__actions">
+            <a class="btn" href="#rsvp">RSVP and upload</a>
+            <button class="btn btn--festive" type="button" id="celebrateBtn">Cheers to 50</button>
+            <button class="btn btn--clear" type="button" data-save-date>Save the date</button>
+          </div>
+          <p class="hero__toast-note" id="toastFeedback" role="status" aria-live="polite"></p>
+        </div>
+
+        <div aria-hidden="true"></div>
+      </div>
+
+      <button class="loop-toggle" type="button" data-cinema-toggle aria-pressed="false">Pause motion</button>
+    </section>
+
+    <!-- Section 2: Royal Premiere Poster + Evening Details & Four Acts -->
+    <section class="section-details" id="details" aria-labelledby="details-heading">
+      <div class="container">
+        <div class="poster-showcase" data-reveal style="--i: 0">
+          <div>
+            <figure class="poster-frame">
+              <img
+                src="assets/sarath-share-poster.jpg?v=10"
+                width="864"
+                height="1152"
+                alt="Editorial golden jubilee portrait poster of Sarath wearing a 50 is Fine When You Look 39 t-shirt for January 9, 2027 in Bangalore"
+              >
+            </figure>
+            <div class="poster-actions">
+              <a class="btn btn--festive" href="assets/sarath-share-poster.jpg?v=10" download="Sarath-50th-Birthday-Poster.jpg">Download poster</a>
+              <button class="btn btn--clear" type="button" id="shareInviteBtn">Share evite link</button>
+            </div>
+            <p class="poster-share-status" id="shareStatus" role="status" aria-live="polite"></p>
+          </div>
+
+          <div>
+            <div class="section-head" style="margin-bottom: var(--space-lg);">
+              <h2 id="details-heading">The golden jubilee evening</h2>
+              <p class="section-head__lead">Lock the Saturday on your calendar. Confirmed guests receive the Bangalore venue pin first.</p>
+            </div>
+
+            <dl class="detail-list">
+              <div class="detail-row">
+                <dt>Hosted by</dt>
+                <dd>
+                  <span class="detail-row__value">Madhavi and family</span>
+                  <span class="detail-row__note">Celebrating fifty golden years of Sarath together with family and closest friends.</span>
+                </dd>
+              </div>
+
+              <div class="detail-row">
+                <dt>Date</dt>
+                <dd>
+                  <span class="detail-row__value">Saturday, 9 January 2027</span>
+                  <span class="detail-row__note">Celebrating Sarath’s 50th milestone (born 31 December 1976) with guests from India, the US, and the UK.</span>
+                </dd>
+              </div>
+
+              <div class="detail-row">
+                <dt>City</dt>
+                <dd>
+                  <span class="detail-row__value">Bangalore, India</span>
+                  <span class="detail-row__note">Flying in? Flag hotel recommendations in your RSVP below.</span>
+                </dd>
+              </div>
+
+              <div class="detail-row">
+                <dt>Venue</dt>
+                <dd>
+                  <span class="detail-row__value"><span class="fill" data-fill="venue">Venue to be announced</span></span>
+                  <span class="detail-row__note" data-venue-note>Finalising the venue around our confirmed guest count.</span>
+                </dd>
+              </div>
+
+              <div class="detail-row">
+                <dt>Timing</dt>
+                <dd>
+                  <span class="detail-row__value"><span class="fill" data-fill="time">Evening timing to be shared</span></span>
+                  <span class="detail-row__note">Doors-open hour and dress note follow with the location pin.</span>
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="widescreen-banner" data-reveal style="--i: 1">
+          <div class="widescreen-frame">
+            <img
+              src="assets/sarath-50th.jpg"
+              width="1505"
+              height="2000"
+              alt="Sunlit coastal voyage with Sarath on turquoise water"
+              loading="lazy"
+            >
+            <div class="widescreen-caption">
+              <span class="widescreen-caption__title">Fifty years of stories</span>
+              <span class="widescreen-caption__meta" data-venue-short>Saturday, 9 January 2027, Bangalore, venue TBD</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="night-flow" data-reveal style="--i: 2">
+          <h3 class="night-flow__head">Four acts of the night</h3>
+          <ol class="night-grid">
+            <li class="night-item">
+              <h3>Golden-hour cocktails</h3>
+              <p>Welcome drinks, warm reunions, and sunset photographs.</p>
+            </li>
+            <li class="night-item">
+              <h3>Bangalore feast and cake</h3>
+              <p>Curated dinner spread, vegetarian and non-vegetarian favourites, and the fiftieth toast.</p>
+            </li>
+            <li class="night-item">
+              <h3>The tribute film</h3>
+              <p>Big-screen premiere of everyone’s birthday videos and favourite photos with Sarath.</p>
+            </li>
+            <li class="night-item">
+              <h3>Music into the night</h3>
+              <p>Throwback tracks, dancing, and late-night stories.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2b: Interactive 1976-77 Golden Jubilee Trivia -->
+    <section class="section-trivia" id="trivia" aria-labelledby="trivia-heading">
+      <div class="container trivia-layout">
+        <div class="section-head" data-reveal style="--i: 0">
+          <h2 id="trivia-heading">Class of 1976 trivia</h2>
+          <p class="section-head__lead">Sarath was born on New Year’s Eve, 31 December 1976. Test your memory of 1976 and 1977 across India, the UK, and the US, then drop your funniest Sarath story into your RSVP.</p>
+        </div>
+
+        <div class="trivia-card" id="triviaCard" data-reveal style="--i: 1"></div>
+      </div>
+    </section>
+
+    <!-- Section 3: Surprise 50th Tribute Film & Photo Vault -->
+    <section class="section-tribute" id="tribute" aria-labelledby="tribute-heading">
+      <div class="container">
+        <div class="tribute-top">
+          <div class="tribute-top__copy" data-reveal style="--i: 0">
+            <h2 id="tribute-heading">Send videos and photos for the tribute film</h2>
+            <p>We are editing a surprise birthday film and memory book for Sarath’s fiftieth. Upload a short video telling your favourite story with him, plus your best throwback photos together.</p>
+            <a class="btn btn--festive" href="#video-tribute-section">Upload videos and photos</a>
+          </div>
+
+          <div class="sun-figure" data-reveal style="--i: 1" aria-label="Celebrating fifty years">
+            <canvas class="cinema-canvas" data-cinema-canvas="gold-card" aria-hidden="true"></canvas>
+            <span class="sun-figure__num">50</span>
+            <span class="sun-figure__caption">Years of friendship, trips, and laughter captured on screen.</span>
+          </div>
+        </div>
+
+        <ol class="tribute-guides" data-reveal style="--i: 2">
+          <li>
+            <h3>Record a candid clip</h3>
+            <p>Thirty to sixty seconds in bright light, phone held horizontally for the big screen.</p>
+          </li>
+          <li>
+            <h3>Add favourite photos</h3>
+            <p>Drop up to ten high-resolution photos from trips, college days, or family milestones.</p>
+          </li>
+          <li>
+            <h3>Direct cloud upload</h3>
+            <p>Large videos and full-resolution photos stream straight to our private tribute vault.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Section 4: RSVP & Direct Large Video / Multi-Photo Upload -->
+    <section class="section-rsvp" id="rsvp" aria-labelledby="rsvp-heading">
+      <div class="container rsvp-layout">
+        <div class="rsvp-aside" data-reveal style="--i: 0">
+          <div class="section-head">
+            <h2 id="rsvp-heading">Confirm your RSVP</h2>
+            <p class="section-head__lead">Takes 30 seconds. Reply below and optionally add a birthday video or photos.</p>
+          </div>
+
+          <div class="backend-status" id="backendStatus" hidden aria-live="polite">
+            <strong id="backendStatusTitle">Cloud tribute vault</strong>
+            <span id="backendStatusText"></span>
+          </div>
+
+          <dl class="rsvp-notes">
+            <div>
+              <dt>Venue pin</dt>
+              <dd>Sent to your email or WhatsApp once the Bangalore venue locks in.</dd>
+            </div>
+            <div>
+              <dt>Large video support</dt>
+              <dd>Direct cloud uploads stream straight to storage with live progress, up to 500&nbsp;MB per video.</dd>
+            </div>
+            <div>
+              <dt>Joining from afar?</dt>
+              <dd>Select “Celebrating from afar” to still send a toast, photos, and birthday video.</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="rsvp-panel" data-reveal style="--i: 1">
+          <form class="rsvp-form" id="rsvp-form" data-endpoint="" novalidate>
+            <!-- 1. Attendance -->
+            <fieldset class="form-fieldset">
+              <legend class="form-legend">Will you be there?</legend>
+              <div class="seg-group" role="radiogroup" aria-label="Attendance status">
+                <div class="seg-option">
+                  <input type="radio" name="attendance" id="att-yes" value="Yes, attending" checked>
+                  <label for="att-yes">Joyfully attending</label>
+                </div>
+                <div class="seg-option">
+                  <input type="radio" name="attendance" id="att-maybe" value="Maybe">
+                  <label for="att-maybe">Still checking plans</label>
+                </div>
+                <div class="seg-option">
+                  <input type="radio" name="attendance" id="att-no" value="Can't make it">
+                  <label for="att-no">Celebrating from afar</label>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- 2. Contact Details -->
+            <fieldset class="form-fieldset form-fieldset--divided">
+              <legend class="form-legend">Your details</legend>
+
+              <div class="field">
+                <label for="fullName">Full name <span class="field__req">(required)</span></label>
+                <input class="input" id="fullName" name="fullName" type="text" autocomplete="name" placeholder="Asha Menon" required aria-required="true">
+                <p class="field__help" id="fullName-help"></p>
+              </div>
+
+              <div class="field-grid">
+                <div class="field">
+                  <label for="phone">WhatsApp or phone <span class="field__req">(US, UK, India)</span></label>
+                  <input class="input" id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+1, +44, or +91 number">
+                  <p class="field__help" id="phone-help">Include your country code (+1, +44, +91).</p>
+                </div>
+
+                <div class="field">
+                  <label for="email">Email address <span class="field__req">(for confirmation email &amp; calendar)</span></label>
+                  <input class="input" id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="asha@example.com">
+                  <p class="field__help" id="email-help">Receives automatic RSVP confirmation and calendar reminder.</p>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- 3. Guest Count, Dietary & Travel -->
+            <div class="conditional-group" id="attending-fields">
+              <fieldset class="form-fieldset form-fieldset--divided">
+                <legend class="form-legend">Party size</legend>
+                <div class="field-grid field-grid--steppers">
+                  <div class="field">
+                    <label for="adults">Adults</label>
+                    <div class="stepper">
+                      <button class="stepper__btn" type="button" data-step="adults" data-delta="-1" aria-label="Decrease adults">−</button>
+                      <input class="stepper__input" id="adults" name="adults" type="number" min="1" max="10" value="1" inputmode="numeric">
+                      <button class="stepper__btn" type="button" data-step="adults" data-delta="1" aria-label="Increase adults">+</button>
+                    </div>
+                    <p class="field__help" id="adults-help"></p>
+                  </div>
+
+                  <div class="field">
+                    <label for="kids">Kids</label>
+                    <div class="stepper">
+                      <button class="stepper__btn" type="button" data-step="kids" data-delta="-1" aria-label="Decrease kids">−</button>
+                      <input class="stepper__input" id="kids" name="kids" type="number" min="0" max="10" value="0" inputmode="numeric">
+                      <button class="stepper__btn" type="button" data-step="kids" data-delta="1" aria-label="Increase kids">+</button>
+                    </div>
+                    <p class="field__help" id="kids-help"></p>
+                  </div>
+                </div>
+
+                <div class="field conditional-group" id="guest-names-wrap" hidden>
+                  <label for="guestNames">Names of others joining you <span class="field__req">(optional)</span></label>
+                  <input class="input" id="guestNames" name="guestNames" type="text" placeholder="Rohan, Meera">
+                  <p class="field__help" id="guestNames-help">Helps us prepare the welcome list.</p>
+                </div>
+              </fieldset>
+
+              <fieldset class="form-fieldset form-fieldset--divided">
+                <legend class="form-legend">Food preferences</legend>
+                <div class="seg-group seg-group--grid" role="radiogroup" aria-label="Dietary preference">
+                  <div class="seg-option">
+                    <input type="radio" name="dietary" id="diet-veg" value="Vegetarian" checked>
+                    <label for="diet-veg">Vegetarian</label>
+                  </div>
+                  <div class="seg-option">
+                    <input type="radio" name="dietary" id="diet-nonveg" value="Non-vegetarian">
+                    <label for="diet-nonveg">Non-vegetarian</label>
+                  </div>
+                  <div class="seg-option">
+                    <input type="radio" name="dietary" id="diet-mixed" value="Mixed (Veg & Non-Veg)">
+                    <label for="diet-mixed">Mixed group</label>
+                  </div>
+                  <div class="seg-option">
+                    <input type="radio" name="dietary" id="diet-vegan" value="Vegan / Jain">
+                    <label for="diet-vegan">Vegan or Jain</label>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="allergies">Allergies or dietary notes <span class="field__req">(optional)</span></label>
+                  <input class="input" id="allergies" name="allergies" type="text" placeholder="Nut allergy, gluten-free, no dairy">
+                  <p class="field__help" id="allergies-help"></p>
+                </div>
+              </fieldset>
+
+              <fieldset class="form-fieldset form-fieldset--divided">
+                <legend class="form-legend">Bangalore travel and stay</legend>
+                <div class="check-row">
+                  <label class="check-item">
+                    <input type="checkbox" name="travelFlags" value="Local to Bangalore">
+                    <span>Local to Bangalore</span>
+                  </label>
+                  <label class="check-item">
+                    <input type="checkbox" name="travelFlags" value="Travelling within India">
+                    <span>Travelling within India</span>
+                  </label>
+                  <label class="check-item">
+                    <input type="checkbox" name="travelFlags" value="Flying from US, UK, or abroad">
+                    <span>Flying from US, UK, or abroad</span>
+                  </label>
+                  <label class="check-item">
+                    <input type="checkbox" name="travelFlags" value="Need hotel recommendations">
+                    <span>Need hotel recommendations</span>
+                  </label>
+                </div>
+
+                <div class="field">
+                  <label for="travelNote">Venue or travel note <span class="field__req">(optional)</span></label>
+                  <input class="input" id="travelNote" name="travelNote" type="text" placeholder="Arriving Friday night, staying near Indiranagar">
+                  <p class="field__help" id="travelNote-help"></p>
+                </div>
+              </fieldset>
+            </div>
+
+            <!-- 4. Birthday Toast, Video Message & Multi-Photo Upload -->
+            <fieldset class="form-fieldset form-fieldset--divided" id="video-tribute-section">
+              <legend class="form-legend">Toast, birthday video, and photos</legend>
+              <p class="form-subcopy">Upload your birthday video clip and favourite photos with Sarath directly to our tribute vault, or paste a Drive or iCloud link.</p>
+
+              <div class="field">
+                <label for="birthdayToast">Birthday toast <span class="field__req">(optional)</span></label>
+                <textarea class="textarea" id="birthdayToast" name="birthdayToast" placeholder="Here’s to fifty unforgettable years, Sarath…"></textarea>
+                <p class="field__help" id="birthdayToast-help"></p>
+              </div>
+
+              <div class="field">
+                <label for="mediaDropzone">Upload birthday videos and photos <span class="field__req">(optional)</span></label>
+                <div class="dropzone" id="mediaDropzone">
+                  <div class="dropzone__actions">
+                    <label class="file-surface file-surface--record" for="recordVideoFile">
+                      <span>Record birthday video</span>
+                      <input id="recordVideoFile" name="recordVideoFile" type="file" accept="video/*" capture="user">
+                    </label>
+                    <label class="file-surface" for="videoFile">
+                      <span>Choose video from library</span>
+                      <input id="videoFile" name="videoFile" type="file" accept="video/*,.mp4,.mov,.m4v,.webm">
+                    </label>
+                    <label class="file-surface" for="photoFiles">
+                      <span>Add photos (up to 10)</span>
+                      <input id="photoFiles" name="photoFiles" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/*" multiple>
+                    </label>
+                    <button class="btn btn--quiet" type="button" id="clearMediaBtn" hidden>Clear all files</button>
+                    <a class="btn btn--quiet" id="sharedFolderBtn" href="#" target="_blank" rel="noopener noreferrer" hidden>Open Drive folder</a>
+                  </div>
+                  <p class="field__help" id="media-help">On iPhone or Android, tap “Record birthday video” to open your front camera right away (15 to 25 seconds works best for instant upload; paste a Drive or iCloud link below for longer 4K clips).</p>
+                  <ul class="media-queue" id="mediaQueue" hidden aria-label="Selected photos and videos"></ul>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="videoLink">Or paste a Drive, Photos, or iCloud link <span class="field__req">(optional)</span></label>
+                <input class="input" id="videoLink" name="videoLink" type="url" inputmode="url" placeholder="https://drive.google.com/…">
+                <p class="field__help" id="videoLink-help">Optional link to a shared album or cloud video.</p>
+              </div>
+
+              <label class="check-item">
+                <input type="checkbox" id="videoLater" name="videoLater" value="Will send media later">
+                <span>I will upload my video or photos before January 2027</span>
+              </label>
+            </fieldset>
+
+            <!-- 5. Upload Progress, Submit & Live Status -->
+            <div class="form-footer">
+              <div class="upload-progress" id="uploadProgress" hidden aria-live="polite">
+                <div class="upload-progress__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="uploadProgressBar">
+                  <div class="upload-progress__fill" id="uploadProgressFill"></div>
+                </div>
+                <span class="upload-progress__label" id="uploadProgressLabel">Uploading media… 0%</span>
+              </div>
+
+              <div class="form-actions">
+                <button class="btn" type="submit" id="submitBtn">
+                  <span id="submitBtnText">Send my RSVP</span>
+                </button>
+                <button class="btn btn--quiet" type="button" id="downloadPreviewBtn" hidden>Download test JSON</button>
+              </div>
+              <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+            </div>
+          </form>
+
+          <!-- Confirmed Server Receipt -->
+          <div class="rsvp-receipt" id="rsvpReceipt" hidden tabindex="-1">
+            <h3>Your RSVP is recorded</h3>
+            <p id="receiptLead">Thank you from Madhavi and family. We will send the Bangalore venue pin as soon as it is confirmed.</p>
+            <dl class="receipt-summary" id="receiptSummary"></dl>
+            <div class="form-actions">
+              <a class="btn" id="receiptGcalLink" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Sarath%27s+50th+Birthday+Celebration&dates=20270109/20270110&location=Bangalore%2C+India+(Venue+TBD)&details=Hosted+with+love+by+Madhavi+and+family." target="_blank" rel="noopener noreferrer">Add to Google Calendar</a>
+              <button class="btn btn--festive" type="button" data-save-date>Download .ics reminder</button>
+              <button class="btn btn--clear" type="button" id="newRsvpBtn">Submit another RSVP</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Bangalore Travel Notes for US, UK & India Guests -->
+    <section class="section-travel" id="travel" aria-labelledby="travel-heading">
+      <div class="container">
+        <div class="travel-head" data-reveal style="--i: 0">
+          <h2 id="travel-heading">Travelling from India, the US, or the UK</h2>
+          <p class="section-head__lead">Practical notes for guests flying into Bangalore (IST, UTC+5:30).</p>
+        </div>
+
+        <div class="travel-grid" data-reveal style="--i: 1">
+          <div class="travel-item">
+            <h3>January weather</h3>
+            <p>Crisp 15&nbsp;°C (59&nbsp;°F) evenings and sunny 27&nbsp;°C (81&nbsp;°F) days. Pack a light layer for evening outdoors.</p>
+          </div>
+
+          <div class="travel-item">
+            <h3>Flights and visas</h3>
+            <p>Fly into Kempegowda International Airport (BLR). US and UK passport holders should confirm Indian e-Visa or OCI validity early.</p>
+          </div>
+
+          <div class="travel-item">
+            <h3>Venue and stays</h3>
+            <p>Address pin, IST start time, and nearby hotel picks go directly to everyone on the RSVP list.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-mast">
+        <span class="footer-mast__title">Sarath’s 50th</span>
+        <span class="footer-mast__meta">Hosted with love by Madhavi and family, Saturday, 9 January 2027 in Bangalore</span>
+      </div>
+
+      <ul class="footer-links">
+        <li><a href="#details">The evening</a></li>
+        <li><a href="#trivia">1976 trivia</a></li>
+        <li><a href="#tribute">Tribute vault</a></li>
+        <li><a href="#rsvp">RSVP</a></li>
+        <li><button type="button" data-save-date>Save the date</button></li>
+        <li><a href="host.html">Host vault</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <div class="mobile-rsvp-dock" id="mobileRsvpDock" aria-hidden="true">
+    <a class="btn" href="#rsvp">RSVP in 30 seconds</a>
+  </div>
+
+  <script src="config.js?v=11"></script>
+  <script src="scripts/cinema.js?v=11"></script>
+  <script src="scripts/trivia.js?v=11"></script>
+  <script src="scripts/app.js?v=11"></script>
+</body>
+</html>
