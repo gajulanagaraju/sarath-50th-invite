@@ -11,7 +11,7 @@
  */
 window.INVITE_CONFIG = {
   // Live Google Sheets + Drive + Auto-Email Apps Script Web App URL
-  rsvpEndpoint: "https://script.google.com/macros/s/AKfycbxHa0x39jfxnMqLtNhBt_q4QC58Pe7wL6vS7AUNQ_itrq5lDkkgIFLRTXMtov1AHtln/exec",
+  rsvpEndpoint: "https://script.google.com/macros/s/AKfycbxXp-Wl-CRw2fij1MK_JeY84-AsEQ0SFLEJcCDMbD-i7FJNb1hsu5DnxB5sl4eUy4Lt/exec",
 
   // Optional: shared Google Drive or Google Photos upload folder link
   sharedVideoFolderUrl: "",
