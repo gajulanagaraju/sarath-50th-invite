@@ -89,6 +89,11 @@ function doPost(e) {
 
     const data = JSON.parse(e.postData.contents);
 
+    // Site visit counter (atomic via ScriptProperties + mirrored into Summary sheet)
+    if (data.action === 'trackVisit') {
+      return handleTrackVisit(data);
+    }
+
     // Direct Google Drive Resumable Upload initiator (supports large iPhone 4K videos up to 500 MB!)
     if (data.action === 'initDriveUpload') {
       return initDriveResumableUpload(data);
@@ -279,7 +284,8 @@ function ensureSummarySheet(ss) {
     ['Need Hotel Recommendations', `=COUNTIF(${SHEET_NAME}!L2:L, "*Need hotel recommendations*")`],
     ['Video / Album Links Shared', `=COUNTA(${SHEET_NAME}!O2:O)`],
     ['Drive Videos Uploaded', `=COUNTA(${SHEET_NAME}!P2:P)`],
-    ['Drive Photos Uploaded', `=COUNTA(${SHEET_NAME}!Q2:Q)`]
+    ['Drive Photos Uploaded', `=COUNTA(${SHEET_NAME}!Q2:Q)`],
+    ['Total Evite Visits', Number(PropertiesService.getScriptProperties().getProperty('SITE_VISITS') || 0)]
   ];
 
   summary.getRange(1, 1, rows.length, 2).setValues(rows);
@@ -288,6 +294,38 @@ function ensureSummarySheet(ss) {
   summary.setColumnWidth(1, 360);
   summary.setColumnWidth(2, 120);
   return summary;
+}
+
+function handleTrackVisit(data) {
+  const props = PropertiesService.getScriptProperties();
+  let visits = Number(props.getProperty('SITE_VISITS') || 0);
+  if (data.increment !== false) {
+    visits += 1;
+    props.setProperty('SITE_VISITS', String(visits));
+    try {
+      const ss = SpreadsheetApp.getActiveSpreadsheet();
+      const summary = ss.getSheetByName(SUMMARY_SHEET_NAME);
+      if (summary) {
+        const lastRow = summary.getLastRow();
+        const labels = summary.getRange(1, 1, lastRow, 1).getValues();
+        let foundRow = -1;
+        for (let i = 0; i < labels.length; i++) {
+          if (String(labels[i][0]) === 'Total Evite Visits') {
+            foundRow = i + 1;
+            break;
+          }
+        }
+        if (foundRow > 0) {
+          summary.getRange(foundRow, 2).setValue(visits);
+        } else {
+          summary.appendRow(['Total Evite Visits', visits]);
+        }
+      }
+    } catch (_) {
+      // Never block visit count response if sheet is temporarily unavailable
+    }
+  }
+  return jsonResponse({ ok: true, visits });
 }
 
 function initDriveResumableUpload(data) {

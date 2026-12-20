@@ -1090,6 +1090,48 @@
     ioRsvp.observe(rsvp);
   }
 
+  /* Persistent Site Visit Counter (tracked via Google Apps Script, deduplicated per browser session) */
+  async function initVisitCounter() {
+    const wrap = document.getElementById('visitCounter');
+    const numEl = document.getElementById('visitCountNum');
+    const labelEl = document.getElementById('visitCountLabel');
+    const endpoint = (cfg.rsvpEndpoint || '').trim();
+    if (!wrap || !numEl || !labelEl || !endpoint) return;
+
+    const sessionKey = 'sarath50_visit_counted';
+    let alreadyCounted = false;
+    try {
+      alreadyCounted = sessionStorage.getItem(sessionKey) === '1';
+    } catch {
+      alreadyCounted = false;
+    }
+
+    try {
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'trackVisit',
+          increment: !alreadyCounted
+        })
+      });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data && data.ok && typeof data.visits === 'number') {
+        try {
+          sessionStorage.setItem(sessionKey, '1');
+        } catch {
+          // ignore private mode storage restrictions
+        }
+        numEl.textContent = data.visits.toLocaleString();
+        labelEl.textContent = data.visits === 1 ? 'evite visit' : 'evite visits';
+        wrap.hidden = false;
+      }
+    } catch {
+      // Quietly stay hidden if offline or older Apps Script version is deployed
+    }
+  }
+
   hydrateConfig();
   initBackendStatus();
   initCountdown();
@@ -1098,4 +1140,5 @@
   initReveals();
   initMobileDock();
   initRsvpForm();
+  initVisitCounter();
 })();
