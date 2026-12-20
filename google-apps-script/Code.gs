@@ -88,6 +88,12 @@ function doPost(e) {
     }
 
     const data = JSON.parse(e.postData.contents);
+
+    // Direct Google Drive Resumable Upload initiator (supports large iPhone 4K videos up to 500 MB!)
+    if (data.action === 'initDriveUpload') {
+      return initDriveResumableUpload(data);
+    }
+
     const fullName = String(data.fullName || '').trim();
     const email = String(data.email || '').trim();
     const phone = String(data.phone || '').trim();
@@ -103,8 +109,12 @@ function doPost(e) {
     const sheet = getOrCreateRsvpSheet(ss);
     ensureSummarySheet(ss);
 
-    const videoUrls = [];
-    const photoUrls = [];
+    const videoUrls = Array.isArray(data.directDriveVideos)
+      ? data.directDriveVideos.filter(Boolean).map(String)
+      : [];
+    const photoUrls = Array.isArray(data.directDrivePhotos)
+      ? data.directDrivePhotos.filter(Boolean).map(String)
+      : [];
 
     if (Array.isArray(data.appsScriptFiles)) {
       data.appsScriptFiles.forEach((f) => {
@@ -278,6 +288,61 @@ function ensureSummarySheet(ss) {
   summary.setColumnWidth(1, 360);
   summary.setColumnWidth(2, 120);
   return summary;
+}
+
+function initDriveResumableUpload(data) {
+  const isPhoto = data.kind === 'photo';
+  const folder = getTargetFolder(
+    isPhoto ? PHOTO_FOLDER_ID : VIDEO_FOLDER_ID,
+    isPhoto ? PHOTO_FOLDER_NAME : VIDEO_FOLDER_NAME
+  );
+  const safeGuest = String(data.guestName || 'Guest').replace(/[^a-zA-Z0-9 _-]/g, '').trim() || 'Guest';
+  const safeFile = String(data.fileName || (isPhoto ? 'photo.jpg' : 'video.mov')).replace(/[^a-zA-Z0-9._-]/g, '_');
+  const stamp = Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyyMMdd-HHmm');
+  const finalName = `${safeGuest} - ${stamp} - ${safeFile}`;
+  const mimeType = String(data.mimeType || (isPhoto ? 'image/jpeg' : 'video/mp4'));
+  const origin = String(data.origin || 'https://sarath-50th-invite.vercel.app').replace(/\/+$/, '');
+
+  const headers = {
+    Authorization: 'Bearer ' + ScriptApp.getOAuthToken(),
+    Origin: origin,
+    'X-Upload-Content-Type': mimeType
+  };
+  if (data.fileSize) {
+    headers['X-Upload-Content-Length'] = String(data.fileSize);
+  }
+
+  const resp = UrlFetchApp.fetch(
+    'https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable',
+    {
+      method: 'post',
+      contentType: 'application/json; charset=UTF-8',
+      headers,
+      payload: JSON.stringify({
+        name: finalName,
+        parents: [folder.getId()]
+      }),
+      muteHttpExceptions: true
+    }
+  );
+
+  const code = resp.getResponseCode();
+  const respHeaders = resp.getAllHeaders();
+  const uploadUrl = respHeaders.Location || respHeaders.location || '';
+
+  if (code < 200 || code >= 300 || !uploadUrl) {
+    return jsonResponse({
+      ok: false,
+      error: `Could not start Google Drive upload session (HTTP ${code}).`
+    });
+  }
+
+  return jsonResponse({
+    ok: true,
+    uploadUrl,
+    fileName: finalName,
+    folderUrl: `https://drive.google.com/drive/folders/${folder.getId()}`
+  });
 }
 
 function getTargetFolder(folderId, fallbackName) {

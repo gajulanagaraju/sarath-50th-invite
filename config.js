@@ -28,7 +28,8 @@ window.INVITE_CONFIG = {
 
   // Media limits
   maxSupabaseVideoMB: 500,
+  maxDriveResumableVideoMB: 500,
   maxPhotoMB: 25,
   maxPhotoCount: 10,
-  maxAppsScriptFileMB: 15
+  maxAppsScriptFileMB: 30
 };

@@ -11,7 +11,8 @@
   const MAX_PHOTO_COUNT = Number(cfg.maxPhotoCount) || 10;
   const MAX_PHOTO_MB = Number(cfg.maxPhotoMB) || 25;
   const MAX_SUPABASE_VIDEO_MB = Number(cfg.maxSupabaseVideoMB) || 500;
-  const MAX_GAS_MB = Number(cfg.maxAppsScriptFileMB) || 15;
+  const MAX_DRIVE_RESUMABLE_MB = Number(cfg.maxDriveResumableVideoMB) || 500;
+  const MAX_GAS_MB = Number(cfg.maxAppsScriptFileMB) || 30;
 
   const backendState = {
     mode: 'preview', // 'supabase' | 'apps-script' | 'preview'
@@ -42,7 +43,7 @@
 
     if (backendState.mode !== 'supabase' && cfg.rsvpEndpoint && cfg.rsvpEndpoint.trim()) {
       backendState.mode = 'apps-script';
-      backendState.maxVideoMB = MAX_GAS_MB;
+      backendState.maxVideoMB = MAX_DRIVE_RESUMABLE_MB;
     }
 
     if (folderBtn && backendState.sharedFolderUrl) {
@@ -60,7 +61,7 @@
         cardEl.hidden = false;
         cardEl.classList.add('is-connected');
         titleEl.textContent = 'Google Sheets and Drive connected';
-        textEl.textContent = `RSVPs save to Google Sheets; clips and photos up to ${MAX_GAS_MB}\u00A0MB save to Drive.`;
+        textEl.textContent = `RSVPs save to Google Sheets; birthday videos (up to ${MAX_DRIVE_RESUMABLE_MB}\u00A0MB) and photos save directly to Google Drive.`;
       } else {
         cardEl.hidden = true;
       }
@@ -297,7 +298,13 @@
       };
       xhr.onload = () => {
         if (xhr.status >= 200 && xhr.status < 300) {
-          resolve();
+          let parsed = null;
+          try {
+            parsed = JSON.parse(xhr.responseText || 'null');
+          } catch {
+            parsed = null;
+          }
+          resolve(parsed);
         } else {
           reject(new Error(`Cloud storage upload failed (HTTP ${xhr.status}).`));
         }
@@ -458,7 +465,7 @@
       const files = Array.from(fileList || []);
       if (!files.length) return;
 
-      const maxVideoLimitMB = backendState.mode === 'apps-script' ? MAX_GAS_MB : backendState.maxVideoMB;
+      const maxVideoLimitMB = backendState.maxVideoMB;
       const errors = [];
 
       for (const file of files) {
@@ -529,7 +536,7 @@
       videoFileInput.value = '';
       photoFilesInput.value = '';
       renderMediaQueue();
-      setMediaMessage('On iPhone or Android, tap “Record birthday video” to open your front camera right away (15 to 25 seconds works best for instant upload; paste a Drive or iCloud link below for longer 4K clips).');
+      setMediaMessage('On iPhone or Android, tap “Record birthday video” to open your front camera right away, or pick any video from your library (supports HD & 4K phone videos).');
     }
 
     if (recordVideoInput) {
@@ -926,38 +933,103 @@
         return;
       }
 
-      // Mode 2: Google Apps Script + Google Drive fallback
+      // Mode 2: Google Apps Script + Direct Google Drive Resumable Upload (supports up to 500 MB iPhone videos!)
       const gasEndpoint = (form.dataset.endpoint || cfg.rsvpEndpoint || '').trim();
       if (gasEndpoint) {
         try {
-          const totalBytes = mediaQueue.reduce((s, m) => s + m.file.size, 0);
-          if (totalBytes > MAX_GAS_MB * 1024 * 1024) {
-            setStatus(
-              'error',
-              `Total attached files (${formatSize(totalBytes)}) exceed Google Apps Script’s ${MAX_GAS_MB}\u00A0MB request limit. Connect Supabase Storage for large videos, or paste a Google Drive link instead.`
-            );
-            return;
+          setBusy(true, mediaQueue.length ? 'Uploading videos & photos to Drive…' : 'Sending RSVP…');
+
+          const directDriveVideos = [];
+          const directDrivePhotos = [];
+          let usedDirectDrive = false;
+
+          if (mediaQueue.length) {
+            // Try direct Google Drive resumable upload first (handles 500 MB 4K iPhone .mov/.mp4 with live progress!)
+            const totalBytes = mediaQueue.reduce((s, m) => s + m.file.size, 0) || 1;
+            let completedBytes = 0;
+
+            try {
+              for (let i = 0; i < mediaQueue.length; i += 1) {
+                const item = mediaQueue[i];
+                const file = item.file;
+                const mime = file.type || (item.kind === 'video' ? 'video/mp4' : 'image/jpeg');
+                setProgress(
+                  (completedBytes / totalBytes) * 100,
+                  `Starting upload ${i + 1} of ${mediaQueue.length}: ${file.name}…`
+                );
+
+                const initRes = await fetch(gasEndpoint, {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                  body: JSON.stringify({
+                    action: 'initDriveUpload',
+                    guestName: payload.fullName,
+                    fileName: file.name,
+                    mimeType: mime,
+                    fileSize: file.size,
+                    kind: item.kind,
+                    origin: window.location.origin
+                  })
+                });
+
+                const initData = await initRes.json();
+                if (!initRes.ok || !initData || !initData.ok || !initData.uploadUrl) {
+                  throw new Error('DIRECT_DRIVE_UNAVAILABLE');
+                }
+
+                const uploadedObj = await putFileWithProgress(initData.uploadUrl, file, (loaded) => {
+                  const pct = ((completedBytes + loaded) / totalBytes) * 100;
+                  setProgress(pct, `Uploading ${file.name} (${Math.round(pct)}%)…`);
+                });
+
+                const driveUrl = uploadedObj && uploadedObj.id
+                  ? `https://drive.google.com/file/d/${uploadedObj.id}/view`
+                  : (initData.folderUrl || '');
+
+                if (item.kind === 'photo') directDrivePhotos.push(driveUrl);
+                else directDriveVideos.push(driveUrl);
+
+                completedBytes += file.size;
+              }
+              usedDirectDrive = true;
+              setProgress(100, 'Uploads complete. Saving RSVP…');
+            } catch (directErr) {
+              // Graceful fallback to base64 upload for files up to MAX_GAS_MB (30 MB) if Apps Script v3 isn't deployed yet
+              directDriveVideos.length = 0;
+              directDrivePhotos.length = 0;
+              usedDirectDrive = false;
+
+              if (totalBytes > MAX_GAS_MB * 1024 * 1024) {
+                throw new Error(
+                  `File size (${formatSize(totalBytes)}) requires the updated Apps Script direct-Drive upload (up to ${MAX_DRIVE_RESUMABLE_MB}\u00A0MB), or paste an iCloud/Drive link below.`
+                );
+              }
+
+              const encodedFiles = [];
+              for (let i = 0; i < mediaQueue.length; i += 1) {
+                const item = mediaQueue[i];
+                setProgress(((i + 0.5) / mediaQueue.length) * 100, `Uploading ${item.file.name}…`);
+                encodedFiles.push({
+                  kind: item.kind,
+                  name: item.file.name,
+                  mime: item.file.type || (item.kind === 'video' ? 'video/mp4' : 'image/jpeg'),
+                  size: item.file.size,
+                  base64: await readFileAsBase64(item.file)
+                });
+              }
+              payload.appsScriptFiles = encodedFiles;
+            }
           }
 
-          setBusy(true, mediaQueue.length ? 'Uploading files to Drive…' : 'Sending RSVP…');
-          const encodedFiles = [];
-          for (let i = 0; i < mediaQueue.length; i += 1) {
-            const item = mediaQueue[i];
-            setProgress(((i + 0.5) / Math.max(1, mediaQueue.length)) * 100, `Encoding ${item.file.name}…`);
-            encodedFiles.push({
-              kind: item.kind,
-              name: item.file.name,
-              mime: item.file.type || (item.kind === 'video' ? 'video/mp4' : 'image/jpeg'),
-              size: item.file.size,
-              base64: await readFileAsBase64(item.file)
-            });
+          if (usedDirectDrive) {
+            payload.directDriveVideos = directDriveVideos;
+            payload.directDrivePhotos = directDrivePhotos;
           }
 
           const sheetSafePhone = payload.phone && /^[+=\-@]/.test(payload.phone)
             ? payload.phone.replace(/^\+(\d{1,3})\s*/, '(+$1) ')
             : payload.phone;
 
-          payload.appsScriptFiles = encodedFiles;
           const res = await fetch(gasEndpoint, {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
