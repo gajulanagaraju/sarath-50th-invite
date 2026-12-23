@@ -1132,11 +1132,110 @@
     }
   }
 
+  /* Photo Carousel (auto-rotates when visible, pauses on hover/focus/reduced-motion, supports swipe & keyboard) */
+  function initPhotoCarousel() {
+    const root = document.getElementById('photoCarousel');
+    const stage = document.getElementById('carouselStage');
+    const prevBtn = document.getElementById('carouselPrev');
+    const nextBtn = document.getElementById('carouselNext');
+    const toggleBtn = document.getElementById('carouselToggle');
+    const countEl = document.getElementById('carouselCount');
+    if (!root || !stage) return;
+
+    const slides = Array.from(root.querySelectorAll('.carousel__slide'));
+    const dots = Array.from(root.querySelectorAll('.carousel__dot'));
+    if (slides.length < 2) return;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let current = 0;
+    let userPaused = reducedMotion.matches;
+    let hovered = false;
+    let focused = false;
+    let inView = false;
+    let timer = null;
+
+    function show(index) {
+      current = (index + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('is-active', i === current));
+      dots.forEach((d, i) => {
+        const active = i === current;
+        d.classList.toggle('is-active', active);
+        d.setAttribute('aria-selected', String(active));
+      });
+      if (countEl) countEl.textContent = `${current + 1} / ${slides.length}`;
+    }
+
+    function syncTimer() {
+      const shouldRun = inView && !userPaused && !hovered && !focused && !reducedMotion.matches;
+      if (toggleBtn) {
+        toggleBtn.textContent = userPaused ? 'Play' : 'Pause';
+        toggleBtn.setAttribute('aria-pressed', String(userPaused));
+      }
+      if (shouldRun && !timer) {
+        timer = setInterval(() => show(current + 1), 4500);
+      } else if (!shouldRun && timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    if (prevBtn) prevBtn.addEventListener('click', () => show(current - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => show(current + 1));
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', () => {
+        userPaused = !userPaused;
+        syncTimer();
+      });
+    }
+
+    dots.forEach((dot, i) => {
+      dot.addEventListener('click', () => show(i));
+    });
+
+    root.addEventListener('pointerenter', () => { hovered = true; syncTimer(); });
+    root.addEventListener('pointerleave', () => { hovered = false; syncTimer(); });
+    root.addEventListener('focusin', () => { focused = true; syncTimer(); });
+    root.addEventListener('focusout', () => { focused = false; syncTimer(); });
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); show(current + 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); show(current - 1); }
+    });
+
+    // Touch swipe on mobile phones
+    let touchStartX = null;
+    stage.addEventListener('touchstart', (e) => {
+      if (e.touches && e.touches.length === 1) touchStartX = e.touches[0].clientX;
+    }, { passive: true });
+    stage.addEventListener('touchend', (e) => {
+      if (touchStartX === null || !e.changedTouches || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      touchStartX = null;
+      if (Math.abs(dx) > 40) {
+        show(dx < 0 ? current + 1 : current - 1);
+      }
+    }, { passive: true });
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(([entry]) => {
+        inView = entry.isIntersecting;
+        syncTimer();
+      }, { threshold: 0.2 });
+      io.observe(root);
+    } else {
+      inView = true;
+      syncTimer();
+    }
+
+    show(0);
+    syncTimer();
+  }
+
   hydrateConfig();
   initBackendStatus();
   initCountdown();
   initCelebrateButton();
   initShareButton();
+  initPhotoCarousel();
   initReveals();
   initMobileDock();
   initRsvpForm();

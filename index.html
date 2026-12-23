@@ -17,9 +17,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles/tokens.css?v=18">
-  <link rel="stylesheet" href="styles/base.css?v=18">
-  <link rel="stylesheet" href="styles/main.css?v=18">
+  <link rel="stylesheet" href="styles/tokens.css?v=19">
+  <link rel="stylesheet" href="styles/base.css?v=19">
+  <link rel="stylesheet" href="styles/main.css?v=19">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -129,16 +129,76 @@
       <div class="container">
         <div class="poster-showcase" data-reveal style="--i: 0">
           <div>
-            <figure class="poster-frame">
-              <img
-                src="assets/sarath-share-poster.jpg?v=16"
-                width="960"
-                height="1280"
-                alt="Sarath relaxing with a big smile in a heritage wooden armchair beside a brass telescope against a vintage palace mural"
-              >
-            </figure>
+            <div class="photo-carousel" id="photoCarousel" role="region" aria-roledescription="carousel" aria-label="Sarath photo highlights">
+              <div class="poster-frame carousel__stage" id="carouselStage">
+                <figure class="carousel__slide is-active" data-slide="0">
+                  <img
+                    src="assets/sarath-share-poster.jpg?v=19"
+                    width="960"
+                    height="1280"
+                    alt="Sarath relaxing with a big smile in a heritage wooden armchair beside a brass telescope against a vintage palace mural"
+                  >
+                </figure>
+                <figure class="carousel__slide" data-slide="1">
+                  <img
+                    src="assets/sarath-cathedral.jpg?v=19"
+                    width="720"
+                    height="1280"
+                    alt="Sarath smiling at twilight in front of an illuminated historic cathedral plaza"
+                    style="object-position: 50% 42%;"
+                    loading="lazy"
+                  >
+                </figure>
+                <figure class="carousel__slide" data-slide="2">
+                  <img
+                    src="assets/sarath-50th.jpg?v=19"
+                    width="1505"
+                    height="2000"
+                    alt="Sarath smiling on a boat surrounded by bright turquoise ocean water"
+                    style="object-position: 50% 52%;"
+                    loading="lazy"
+                  >
+                </figure>
+                <figure class="carousel__slide" data-slide="3">
+                  <img
+                    src="assets/sarath-portrait.jpg?v=19"
+                    width="960"
+                    height="1280"
+                    alt="Warm close-up portrait of Sarath smiling in a crisp white linen shirt"
+                    loading="lazy"
+                  >
+                </figure>
+                <figure class="carousel__slide" data-slide="4">
+                  <img
+                    src="assets/sarath-throwback.jpg?v=19"
+                    width="640"
+                    height="1136"
+                    alt="Throwback portrait of a younger Sarath smiling in a dark blazer and white shirt"
+                    style="object-position: 50% 22%;"
+                    loading="lazy"
+                  >
+                </figure>
+              </div>
+
+              <div class="carousel__controls">
+                <div class="carousel__nav">
+                  <button class="carousel__btn" type="button" id="carouselPrev" aria-label="Previous photo">Prev</button>
+                  <button class="carousel__btn" type="button" id="carouselNext" aria-label="Next photo">Next</button>
+                  <button class="carousel__btn" type="button" id="carouselToggle" aria-pressed="false">Pause</button>
+                </div>
+                <div class="carousel__dots" id="carouselDots" role="tablist" aria-label="Choose a photo">
+                  <button class="carousel__dot is-active" type="button" role="tab" aria-selected="true" aria-label="Photo 1 of 5" data-slide-to="0"></button>
+                  <button class="carousel__dot" type="button" role="tab" aria-selected="false" aria-label="Photo 2 of 5" data-slide-to="1"></button>
+                  <button class="carousel__dot" type="button" role="tab" aria-selected="false" aria-label="Photo 3 of 5" data-slide-to="2"></button>
+                  <button class="carousel__dot" type="button" role="tab" aria-selected="false" aria-label="Photo 4 of 5" data-slide-to="3"></button>
+                  <button class="carousel__dot" type="button" role="tab" aria-selected="false" aria-label="Photo 5 of 5" data-slide-to="4"></button>
+                </div>
+                <span class="carousel__count tabular" id="carouselCount" aria-live="polite">1 / 5</span>
+              </div>
+            </div>
+
             <div class="poster-actions">
-              <a class="btn btn--festive" href="assets/sarath-share-poster.jpg?v=16" download="Sarath-50th-Birthday-Photo.jpg">Download photo</a>
+              <a class="btn btn--festive" href="https://photos.google.com/share/AF1QipOGc-Ti5ku7vQjGsYS75yzaJa7CP9NBgbleTGdyGoIGldVxGltIEt91TnSyJutHZA?key=b3I2OEFCZHRQRE96dGI0bmpBSFJFaFY0Y1JvTmtB" target="_blank" rel="noopener noreferrer">View more photos</a>
               <button class="btn btn--clear" type="button" id="shareInviteBtn">Share evite link</button>
             </div>
             <p class="poster-share-status" id="shareStatus" role="status" aria-live="polite"></p>
@@ -581,9 +641,9 @@
     <a class="btn" href="#rsvp">RSVP in 30 seconds</a>
   </div>
 
-  <script src="config.js?v=14"></script>
-  <script src="scripts/cinema.js?v=14"></script>
-  <script src="scripts/trivia.js?v=14"></script>
-  <script src="scripts/app.js?v=14"></script>
+  <script src="config.js?v=19"></script>
+  <script src="scripts/cinema.js?v=19"></script>
+  <script src="scripts/trivia.js?v=19"></script>
+  <script src="scripts/app.js?v=19"></script>
 </body>
 </html>
