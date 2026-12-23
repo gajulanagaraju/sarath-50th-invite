@@ -17,9 +17,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles/tokens.css?v=14">
-  <link rel="stylesheet" href="styles/base.css?v=14">
-  <link rel="stylesheet" href="styles/main.css?v=14">
+  <link rel="stylesheet" href="styles/tokens.css?v=18">
+  <link rel="stylesheet" href="styles/base.css?v=18">
+  <link rel="stylesheet" href="styles/main.css?v=18">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -49,17 +49,8 @@
   </header>
 
   <main id="main">
-    <!-- Section 1: Full-Bleed Double-Exposure Cinema Hero -->
+    <!-- Section 1: Cinema "Then & Now" Dual-Portrait Hero (100% Real Photos) -->
     <section class="hero" id="top" aria-labelledby="hero-heading">
-      <div class="hero__backdrop" aria-hidden="true">
-        <img
-          src="assets/sarath-cinema-hero.jpg?v=17"
-          width="1344"
-          height="756"
-          alt=""
-          fetchpriority="high"
-        >
-      </div>
       <canvas class="cinema-canvas" data-cinema-canvas="hero" aria-hidden="true"></canvas>
 
       <div class="container hero__grid">
@@ -94,7 +85,40 @@
           <p class="hero__toast-note" id="toastFeedback" role="status" aria-live="polite"></p>
         </div>
 
-        <div aria-hidden="true"></div>
+        <div class="hero__stage">
+          <div class="portrait-composition">
+            <figure class="portrait-main">
+              <div class="jubilee-seal" aria-label="Turning 50 in January 2027">
+                <span class="jubilee-seal__num">50</span>
+                <span class="jubilee-seal__sub">Jan 2027</span>
+              </div>
+              <div class="portrait-main__frame">
+                <img
+                  src="assets/sarath-portrait.jpg?v=18"
+                  width="960"
+                  height="1280"
+                  alt="Warm close-up portrait of Sarath smiling in a crisp white linen shirt"
+                  fetchpriority="high"
+                >
+              </div>
+            </figure>
+
+            <figure class="portrait-inset portrait-inset--throwback">
+              <div class="portrait-inset__frame portrait-inset__frame--portrait">
+                <img
+                  src="assets/sarath-throwback.jpg?v=18"
+                  width="640"
+                  height="1136"
+                  alt="Throwback portrait of a younger Sarath smiling in a dark blazer and white shirt"
+                >
+              </div>
+              <figcaption class="portrait-inset__cap">
+                <span>Then &amp; Now</span>
+                <span>Class of ’76</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
       </div>
 
       <button class="loop-toggle" type="button" data-cinema-toggle aria-pressed="false">Pause motion</button>

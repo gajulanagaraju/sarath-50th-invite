@@ -220,44 +220,15 @@
   }
 }
 
-/* Section 1 — Full-Bleed Widescreen Double-Exposure Cinema Hero */
+/* Section 1 — Cinema "Then & Now" Dual-Portrait Hero */
 .hero {
   position: relative;
   overflow: hidden;
-  min-height: min(94dvh, 840px);
+  min-height: min(92dvh, 800px);
   display: flex;
   align-items: center;
-  padding-block: var(--space-2xl) var(--space-2xl);
+  padding-block: var(--space-lg) var(--space-2xl);
   border-bottom: var(--rule-hair) solid var(--color-gold-rim);
-}
-
-.hero__backdrop {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  background-color: var(--color-paper);
-}
-
-.hero__backdrop img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 68% center;
-  animation: kenBurns 26s var(--ease-in-out) infinite alternate;
-}
-
-.hero__backdrop::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    90deg,
-    var(--color-paper) 0%,
-    var(--color-scrim) 34%,
-    var(--color-scrim-soft) 56%,
-    transparent 78%
-  );
 }
 
 .cinema-canvas {
@@ -273,7 +244,7 @@
   position: relative;
   z-index: var(--z-raised);
   display: grid;
-  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  grid-template-columns: minmax(0, 5.4fr) minmax(0, 6.6fr);
   align-items: center;
   gap: var(--space-2xl);
 }
@@ -466,6 +437,19 @@
   height: 100%;
   object-fit: cover;
   object-position: 50% 48%;
+}
+
+.portrait-inset--throwback {
+  width: 44%;
+  border-color: var(--color-gold-rim);
+}
+
+.portrait-inset__frame--portrait {
+  aspect-ratio: 4 / 5;
+}
+
+.portrait-inset__frame--portrait img {
+  object-position: 50% 22%;
 }
 
 .portrait-inset__cap {
@@ -1650,41 +1634,35 @@ html:not(.js) .loop-toggle {
     flex-direction: column;
     align-items: stretch;
     min-height: auto;
-    padding-top: 0;
+    padding-top: var(--space-md);
     padding-bottom: var(--space-2xl);
-  }
-
-  .hero__backdrop {
-    position: relative;
-    inset: auto;
-    width: 100%;
-    height: min(48vh, 370px);
-    min-height: 290px;
-  }
-
-  .hero__backdrop img {
-    object-position: 76% 18%;
-  }
-
-  .hero__backdrop::after {
-    background: linear-gradient(
-      180deg,
-      transparent 0%,
-      transparent 52%,
-      var(--color-scrim) 84%,
-      var(--color-paper) 100%
-    );
   }
 
   .hero__grid {
     grid-template-columns: minmax(0, 1fr);
     min-height: auto;
-    gap: var(--space-lg);
-    margin-top: calc(-1 * var(--space-lg));
+    gap: var(--space-xl);
+  }
+
+  .hero__stage {
+    order: -1;
+    padding: var(--space-sm) 0 0;
+  }
+
+  .portrait-composition {
+    width: min(100%, 380px);
+    padding-bottom: var(--space-xl);
+  }
+
+  .jubilee-seal {
+    top: calc(-1 * var(--space-sm));
+    right: 0;
+    width: 76px;
+    height: 76px;
   }
 
   .loop-toggle {
-    top: var(--space-sm);
+    top: var(--space-xs);
     bottom: auto;
     left: var(--space-sm);
     right: auto;
