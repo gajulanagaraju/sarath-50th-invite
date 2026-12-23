@@ -130,7 +130,7 @@
     root.innerHTML = '';
 
     let rank = 'Honorary 1976 Guest';
-    if (score >= 5) rank = 'Class of 1976 Legend';
+    if (score >= 5) rank = '1976 Trivia Legend';
     else if (score >= 3) rank = 'Golden Jubilee Ace';
 
     const heading = document.createElement('h3');
