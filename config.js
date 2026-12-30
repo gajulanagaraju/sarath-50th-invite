@@ -16,14 +16,17 @@ window.INVITE_CONFIG = {
   // Optional: shared Google Drive or Google Photos upload folder link
   sharedVideoFolderUrl: "",
 
-  // Event details (fill venueName, venueAddress, eventTime once finalized in Bangalore)
-  eventTitle: "Sarath's 50th Birthday Celebration",
+  // Confirmed Event Details (from official Nifty 50th invite card)
+  eventTitle: "Sarath's Nifty 50th Birthday Celebration",
   hostedBy: "Madhavi and family",
   eventDateISO: "2027-01-09",
-  eventCity: "Bangalore, India",
-  venueName: "",
-  venueAddress: "",
-  eventTime: "",
+  eventCity: "Bengaluru, India",
+  venueName: "DND The Venue",
+  venueAddress: "Haralur Main Road, HSR Layout, Bengaluru 560102",
+  venueMapUrl: "https://maps.app.goo.gl/pd6pZgN2tQk3QjtB7",
+  eventTime: "8:00 PM IST onwards",
+  dressCode: "Casual Club Wear (Come dressed to party)",
+  ageLimit: "14+",
   hostContact: "Hosted with love by Madhavi and family",
 
   // Media limits

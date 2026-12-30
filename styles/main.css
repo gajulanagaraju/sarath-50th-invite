@@ -776,6 +776,11 @@ html:not(.js) .loop-toggle {
   max-width: 54ch;
 }
 
+.detail-row__action {
+  margin-top: var(--space-xs);
+  align-self: flex-start;
+}
+
 .night-flow {
   margin-top: var(--space-2xl);
   padding-top: var(--space-xl);
@@ -806,107 +811,6 @@ html:not(.js) .loop-toggle {
 .night-item p {
   font-size: var(--text-sm);
   color: var(--color-ink-2);
-}
-
-/* Section 2b — Interactive 1976-77 Golden Jubilee Trivia */
-.section-trivia {
-  padding-block: var(--section-gap-s);
-  border-top: var(--rule-hair) solid var(--color-rule);
-  background-color: var(--color-paper);
-}
-
-.trivia-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 4.5fr) minmax(0, 7.5fr);
-  gap: var(--space-2xl);
-  align-items: start;
-}
-
-.trivia-card {
-  padding: var(--space-xl);
-  border: var(--rule-hair) solid var(--color-gold-rim);
-  border-radius: var(--radius-card);
-  background-color: var(--color-paper-2);
-  box-shadow: var(--edge-light), var(--shadow-card);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-md);
-}
-
-.trivia__meta {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--space-xs);
-  font-size: var(--text-xs);
-  color: var(--color-accent);
-  font-weight: 500;
-}
-
-.trivia__question {
-  font-family: var(--font-display);
-  font-size: clamp(1.55rem, 2.2vw, 2.15rem);
-  line-height: 1.15;
-  color: var(--color-ink);
-  max-width: none;
-}
-
-.trivia__options {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-sm);
-}
-
-.trivia__opt {
-  display: flex;
-  align-items: center;
-  text-align: left;
-  min-height: 52px;
-  padding: var(--space-sm) var(--space-md);
-  border: 1px solid var(--color-rule);
-  border-radius: var(--radius-inner);
-  background-color: var(--color-paper);
-  color: var(--color-ink);
-  font-size: var(--text-sm);
-  font-weight: 500;
-  cursor: pointer;
-  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
-}
-
-@media (hover: hover) {
-  .trivia__opt:hover:not(:disabled) {
-    background-color: var(--color-gold-soft);
-    border-color: var(--color-accent);
-  }
-}
-
-.trivia__opt:disabled {
-  cursor: default;
-}
-
-.trivia__opt.is-correct {
-  border-color: var(--color-ok);
-  background-color: var(--color-ok-soft);
-  color: var(--color-ink);
-}
-
-.trivia__opt.is-wrong {
-  border-color: var(--color-error);
-  background-color: var(--color-error-soft);
-  color: var(--color-error);
-}
-
-.trivia__fact {
-  min-height: 1.5lh;
-  font-size: var(--text-sm);
-  color: var(--color-ink-2);
-}
-
-.trivia__prompts,
-.trivia__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-sm);
 }
 
 /* Section 3 — Surprise Tribute Film & Photo Vault Band */
@@ -1788,15 +1692,10 @@ html:not(.js) .loop-toggle {
   }
 
   .split-rows,
-  .trivia-layout,
   .tribute-top,
   .rsvp-layout {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-xl);
-  }
-
-  .trivia-card {
-    padding: var(--space-lg) var(--space-md);
   }
 
   .rsvp-aside {
@@ -1864,8 +1763,7 @@ html:not(.js) .loop-toggle {
   .field-grid,
   .detail-row,
   .receipt-summary div,
-  .night-grid,
-  .trivia__options {
+  .night-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 

@@ -27,14 +27,17 @@ const PHOTO_FOLDER_ID = '1guLCSM59bhNTMVSDeS6M3yWykJkA3SH8';
 const VIDEO_FOLDER_NAME = 'Birthday Videos';
 const PHOTO_FOLDER_NAME = 'Birthday Photos';
 
-// Host & Event settings (update VENUE_TEXT and EVENT_TIME once Bangalore venue is locked in)
+// Host & Event settings (confirmed from official Nifty 50th invite card)
 const HOST_DISPLAY_NAME = 'Madhavi & Family';
 const HOST_NOTIFY_EMAILS = 'raju1410@gmail.com, vmadhavi1@gmail.com';
 const EVITE_URL = 'https://sarath-50th-invite.vercel.app/';
-const EVENT_TITLE = "Sarath's 50th Birthday Celebration";
+const EVENT_TITLE = "Sarath's Nifty 50th Birthday Celebration";
 const EVENT_DATE_LABEL = 'Saturday, 9 January 2027';
-const VENUE_TEXT = 'Bangalore, India (Venue to be announced)';
-const EVENT_TIME_TEXT = 'Evening timing to be shared with confirmed guests';
+const EVENT_TIME_TEXT = '8:00 PM IST onwards';
+const VENUE_TEXT = 'DND The Venue, Haralur Main Road, HSR Layout, Bengaluru 560102';
+const VENUE_MAP_URL = 'https://maps.app.goo.gl/pd6pZgN2tQk3QjtB7';
+const DRESS_CODE_TEXT = 'Casual Club Wear (Come dressed to party)';
+const AGE_LIMIT_TEXT = '14+';
 
 const HEADERS = [
   'Timestamp (IST)',
@@ -63,10 +66,13 @@ const HEADERS = [
 function doGet() {
   return jsonResponse({
     ok: true,
-    service: "Sarath's 50th Birthday RSVP & Calendar Mailer",
+    service: "Sarath's Nifty 50th Birthday RSVP & Calendar Mailer",
     hostedBy: HOST_DISPLAY_NAME,
     eventDate: '2027-01-09',
-    city: 'Bangalore'
+    eventTime: EVENT_TIME_TEXT,
+    venue: VENUE_TEXT,
+    mapUrl: VENUE_MAP_URL,
+    city: 'Bengaluru'
   });
 }
 
@@ -413,9 +419,12 @@ function saveFileToDrive(folderId, fallbackName, guestName, originalName, mimeTy
 function buildReminderIcs(guestName) {
   const safeLoc = VENUE_TEXT.replace(/,/g, '\\,');
   const desc = [
-    "Celebrating Sarath's 50th Birthday in Bangalore!",
+    '50 Years. 50 Reasons to Celebrate. One Epic Night!',
     `Hosted with love by ${HOST_DISPLAY_NAME}.`,
-    EVENT_TIME_TEXT,
+    `Timing: ${EVENT_TIME_TEXT}`,
+    `Dress code: ${DRESS_CODE_TEXT}`,
+    `Age limit: ${AGE_LIMIT_TEXT}`,
+    `Google Maps: ${VENUE_MAP_URL}`,
     `Evite & updates: ${EVITE_URL}`
   ].join('\\n');
 
@@ -428,19 +437,19 @@ function buildReminderIcs(guestName) {
     'BEGIN:VEVENT',
     'UID:sarath-50th-20270109-bangalore@madhavi-family',
     `DTSTAMP:${Utilities.formatDate(new Date(), 'UTC', "yyyyMMdd'T'HHmmss'Z'")}`,
-    'DTSTART;VALUE=DATE:20270109',
-    'DTEND;VALUE=DATE:20270110',
+    'DTSTART:20270109T143000Z',
+    'DTEND:20270109T183000Z',
     `SUMMARY:${EVENT_TITLE}`,
     `LOCATION:${safeLoc}`,
     `DESCRIPTION:${desc}`,
     'BEGIN:VALARM',
     'ACTION:DISPLAY',
-    'DESCRIPTION:One week until Sarath’s 50th Birthday Celebration in Bangalore!',
+    "DESCRIPTION:One week until Sarath's Nifty 50th Birthday Celebration at DND The Venue, Bengaluru (8:00 PM onwards)!",
     'TRIGGER:-P7D',
     'END:VALARM',
     'BEGIN:VALARM',
     'ACTION:DISPLAY',
-    'DESCRIPTION:Tomorrow! Sarath’s 50th Birthday Celebration in Bangalore (Hosted by Madhavi & family)',
+    "DESCRIPTION:Tomorrow! Sarath's Nifty 50th Birthday Celebration at DND The Venue, HSR Layout, Bengaluru (8:00 PM onwards)",
     'TRIGGER:-P1D',
     'END:VALARM',
     'END:VEVENT',
@@ -452,11 +461,11 @@ function buildReminderIcs(guestName) {
 
 function buildGoogleCalendarUrl() {
   const details = encodeURIComponent(
-    `Celebrating Sarath's 50th Birthday in Bangalore! Hosted with love by ${HOST_DISPLAY_NAME}. ${EVENT_TIME_TEXT}. Evite: ${EVITE_URL}`
+    `50 Years. 50 Reasons to Celebrate. One Epic Night! Hosted with love by ${HOST_DISPLAY_NAME}. Timing: ${EVENT_TIME_TEXT}. Dress code: ${DRESS_CODE_TEXT}. Age limit: ${AGE_LIMIT_TEXT}. Google Maps: ${VENUE_MAP_URL} | Evite: ${EVITE_URL}`
   );
   const text = encodeURIComponent(EVENT_TITLE);
   const location = encodeURIComponent(VENUE_TEXT);
-  return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${text}&dates=20270109/20270110&location=${location}&details=${details}`;
+  return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${text}&dates=20270109T143000Z/20270109T183000Z&location=${location}&details=${details}`;
 }
 
 function escapeHtml(str) {
@@ -475,24 +484,27 @@ function sendGuestConfirmationEmail(data, videoCount, photoCount) {
   let greetingLine;
   if (data.isDeclining) {
     subject = `Thank you for your birthday wish for Sarath’s 50th!`;
-    greetingLine = `We will truly miss celebrating with you in Bangalore, and we’re so grateful you took a moment to send love for Sarath’s 50th.`;
+    greetingLine = `We will truly miss celebrating with you in Bengaluru, and we’re so grateful you took a moment to send love for Sarath’s 50th.`;
   } else if (data.attendance === 'Maybe') {
-    subject = `Save the date: Sarath’s 50th Birthday — Jan 9, 2027 (Bangalore)`;
-    greetingLine = `Thank you for letting us know! We’ve pencilled you in and attached a calendar reminder so Saturday, 9 January 2027 stays handy whenever your plans firm up.`;
+    subject = `Save the date: Sarath’s Nifty 50th Birthday, Jan 9, 2027 (Bengaluru)`;
+    greetingLine = `Thank you for letting us know! We’ve pencilled you in for DND The Venue, HSR Layout (8:00 PM onwards) and attached a calendar reminder so Saturday, 9 January 2027 stays handy whenever your plans firm up.`;
   } else {
-    subject = `You’re on the list! Sarath’s 50th Birthday — Jan 9, 2027 (Bangalore)`;
-    greetingLine = `We are thrilled you’ll be joining us in Bangalore to celebrate Sarath turning fifty! We’ve attached a calendar invite with reminders and will send the confirmed venue pin soon.`;
+    subject = `You’re on the list! Sarath’s Nifty 50th Birthday, Jan 9, 2027 (Bengaluru)`;
+    greetingLine = `We are thrilled you’ll be joining us at DND The Venue, HSR Layout, Bengaluru (8:00 PM onwards) to celebrate Sarath turning fifty! We’ve attached a calendar invite with reminders and included the Google Maps link below. See you on the dance floor!`;
   }
 
   const summaryRows = [
     ['Response', data.attendance],
     ['Date', EVENT_DATE_LABEL],
-    ['Venue', VENUE_TEXT]
+    ['Time', EVENT_TIME_TEXT],
+    ['Venue', VENUE_TEXT],
+    ['Dress code', DRESS_CODE_TEXT],
+    ['Age limit', AGE_LIMIT_TEXT]
   ];
   if (!data.isDeclining) {
     summaryRows.push([
       'Party size',
-      `${data.adults} adult${data.adults === 1 ? '' : 's'}${data.kids > 0 ? `, ${data.kids} kid${data.kids === 1 ? '' : 's'}` : ''}`
+      `${data.adults} adult${data.adults === 1 ? '' : 's'}${data.kids > 0 ? `, ${data.kids} teen${data.kids === 1 ? '' : 's'} (14+)` : ''}`
     ]);
     if (data.dietary) {
       summaryRows.push(['Food preference', data.allergies ? `${data.dietary} (${data.allergies})` : data.dietary]);
@@ -522,7 +534,8 @@ function sendGuestConfirmationEmail(data, videoCount, photoCount) {
         data.isDeclining
           ? ''
           : `<div style="margin:0 0 22px;">
-               <a href="${gcalUrl}" style="display:inline-block;background:#e4b962;color:#17120c;text-decoration:none;font-weight:600;font-size:14px;padding:12px 22px;border-radius:999px;">Add to Google Calendar</a>
+               <a href="${gcalUrl}" style="display:inline-block;background:#e4b962;color:#17120c;text-decoration:none;font-weight:600;font-size:14px;padding:12px 22px;border-radius:999px;margin:0 10px 10px 0;">Add to Google Calendar</a>
+               <a href="${VENUE_MAP_URL}" style="display:inline-block;background:transparent;color:#e4b962;border:1px solid #e4b962;text-decoration:none;font-weight:600;font-size:14px;padding:11px 22px;border-radius:999px;margin:0 0 10px 0;">Open Google Maps</a>
              </div>
              <p style="margin:0 0 18px;color:#b8a995;font-size:13px;line-height:1.5;">A calendar reminder file (<strong>Sarath-50th-Birthday-Bangalore.ics</strong>) with 7-day and 1-day alerts is also attached to this email.</p>`
       }
@@ -538,6 +551,7 @@ function sendGuestConfirmationEmail(data, videoCount, photoCount) {
     '',
     ...summaryRows.map(([k, v]) => `${k}: ${v}`),
     '',
+    data.isDeclining ? '' : `Google Maps directions: ${VENUE_MAP_URL}`,
     data.isDeclining ? '' : `Add to Google Calendar: ${gcalUrl}`,
     data.isDeclining ? '' : '(Calendar reminder file Sarath-50th-Birthday-Bangalore.ics is attached with 7-day and 1-day alerts.)',
     '',

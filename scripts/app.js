@@ -76,22 +76,21 @@
     }
 
     if (cfg.venueName && cfg.venueName.trim()) {
-      const venueText = cfg.venueAddress
-        ? `${cfg.venueName.trim()}, ${cfg.venueAddress.trim()}`
-        : cfg.venueName.trim();
+      const venueName = cfg.venueName.trim();
+      const venueAddress = (cfg.venueAddress || '').trim();
 
       document.querySelectorAll('[data-fill="venue"]').forEach((el) => {
-        el.textContent = venueText;
+        el.textContent = venueName;
         el.classList.add('is-resolved');
       });
 
       document.querySelectorAll('[data-venue-short]').forEach((el) => {
-        el.textContent = `${cfg.venueName.trim()}, Bangalore`;
+        el.textContent = `Saturday, 9 January 2027, 8:00 PM at ${venueName}, HSR Layout`;
       });
 
       const venueNote = document.querySelector('[data-venue-note]');
-      if (venueNote) {
-        venueNote.textContent = 'Confirmed location in Bangalore. Tap “Save the date” to add it to your calendar.';
+      if (venueNote && venueAddress) {
+        venueNote.textContent = `${venueAddress}.`;
       }
     }
 
@@ -111,7 +110,7 @@
     const secsEl = document.getElementById('cd-secs');
     if (!daysEl || !hoursEl || !minsEl || !secsEl) return;
 
-    const target = new Date('2027-01-09T18:30:00+05:30').getTime();
+    const target = new Date('2027-01-09T20:00:00+05:30').getTime();
     const pad = (n) => String(Math.max(0, n)).padStart(2, '0');
 
     function render() {
@@ -159,8 +158,8 @@
 
     btn.addEventListener('click', async () => {
       const shareData = {
-        title: "Sarath’s 50th Birthday Celebration, 9 January 2027",
-        text: "You’re invited to celebrate Sarath’s 50th birthday in Bangalore on Jan 9, 2027. RSVP and upload a tribute video or photo:",
+        title: "Sarath’s Nifty 50th Birthday Celebration, 9 January 2027",
+        text: "You’re invited to Sarath’s Nifty 50th Birthday Celebration on Saturday, 9 January 2027 from 8:00 PM at DND The Venue, HSR Layout, Bengaluru. RSVP and upload a tribute video or photo:",
         url: window.location.href.split('#')[0]
       };
 
@@ -189,15 +188,18 @@
 
   /* 5. Save the Date (.ics download) */
   function buildICSContent() {
-    const title = (cfg.eventTitle || "Sarath's 50th Birthday Celebration").replace(/,/g, '\\,');
+    const title = (cfg.eventTitle || "Sarath's Nifty 50th Birthday Celebration").replace(/,/g, '\\,');
     const location = cfg.venueName
-      ? `${cfg.venueName}${cfg.venueAddress ? ', ' + cfg.venueAddress : ''}, Bangalore, India`
-      : 'Bangalore, India (Venue TBD)';
+      ? `${cfg.venueName}${cfg.venueAddress ? ', ' + cfg.venueAddress : ''}`
+      : 'DND The Venue, Haralur Main Road, HSR Layout, Bengaluru 560102';
 
     const descriptionParts = [
-      "Celebrating Sarath's 50th birthday in Bangalore!",
+      '50 Years. 50 Reasons to Celebrate. One Epic Night!',
       `Hosted with love by ${cfg.hostedBy || 'Madhavi and family'}.`,
-      cfg.eventTime ? `Timing: ${cfg.eventTime}` : 'Evening timing and exact venue will be shared with RSVP guests.',
+      `Timing: ${cfg.eventTime || '8:00 PM IST onwards'}`,
+      `Dress code: ${cfg.dressCode || 'Casual Club Wear (Come dressed to party)'}`,
+      `Age limit: ${cfg.ageLimit || '14+'}`,
+      `Google Maps: ${cfg.venueMapUrl || 'https://maps.app.goo.gl/pd6pZgN2tQk3QjtB7'}`,
       'Evite & updates: https://sarath-50th-invite.vercel.app/'
     ].filter(Boolean);
 
@@ -209,20 +211,20 @@
       'METHOD:PUBLISH',
       'BEGIN:VEVENT',
       'UID:sarath-50th-20270109-bangalore@madhavi-family',
-      'DTSTAMP:20261220T120000Z',
-      'DTSTART;VALUE=DATE:20270109',
-      'DTEND;VALUE=DATE:20270110',
+      'DTSTAMP:20261230T120000Z',
+      'DTSTART:20270109T143000Z',
+      'DTEND:20270109T183000Z',
       `SUMMARY:${title}`,
       `LOCATION:${location.replace(/,/g, '\\,')}`,
       `DESCRIPTION:${descriptionParts.join('\\n')}`,
       'BEGIN:VALARM',
       'ACTION:DISPLAY',
-      "DESCRIPTION:One week until Sarath's 50th Birthday Celebration in Bangalore!",
+      "DESCRIPTION:One week until Sarath's Nifty 50th Birthday Celebration at DND The Venue, Bengaluru (8:00 PM onwards)!",
       'TRIGGER:-P7D',
       'END:VALARM',
       'BEGIN:VALARM',
       'ACTION:DISPLAY',
-      "DESCRIPTION:Tomorrow! Sarath's 50th Birthday Celebration in Bangalore (Hosted by Madhavi and family)",
+      "DESCRIPTION:Tomorrow! Sarath's Nifty 50th Birthday Celebration at DND The Venue, HSR Layout, Bengaluru (8:00 PM onwards)",
       'TRIGGER:-P1D',
       'END:VALARM',
       'END:VEVENT',
@@ -598,7 +600,7 @@
         error = 'Please enter your name so we know who is replying.';
       } else if (id === 'phone') {
         if (!phoneVal && !emailVal) {
-          error = 'Enter a WhatsApp/phone number or an email address so we can send the venue pin.';
+          error = 'Enter a WhatsApp/phone number or an email address for your RSVP confirmation.';
         } else if (val && val.replace(/\D/g, '').length < 7) {
           error = 'That phone number looks too short. Include at least 7 digits.';
         }
@@ -705,7 +707,7 @@
       if (payload.attendance !== "Can't make it") {
         rows.push([
           'Party size',
-          `${payload.adults} adult${payload.adults === 1 ? '' : 's'}${payload.kids > 0 ? `, ${payload.kids} kid${payload.kids === 1 ? '' : 's'}` : ''}`
+          `${payload.adults} adult${payload.adults === 1 ? '' : 's'}${payload.kids > 0 ? `, ${payload.kids} teen${payload.kids === 1 ? '' : 's'} (14+)` : ''}`
         ]);
         rows.push(['Food preference', payload.allergies ? `${payload.dietary} (${payload.allergies})` : payload.dietary]);
         if (payload.travelFlags || payload.travelNote) {
@@ -744,8 +746,8 @@
         payload.attendance === "Can't make it"
           ? 'Thank you from Madhavi and family for celebrating Sarath from afar. Your message and tribute media are saved.'
           : payload.email
-            ? 'Thank you from Madhavi and family! Your RSVP is saved and a confirmation email with a calendar reminder is on its way to your inbox.'
-            : 'Thank you from Madhavi and family! Your RSVP is saved—tap below to add Saturday, 9 January 2027 to your calendar with automatic reminders.';
+            ? 'Thank you from Madhavi and family! Your RSVP for DND The Venue, HSR Layout (8:00 PM onwards) is saved, and a confirmation email with a calendar reminder is on its way.'
+            : 'Thank you from Madhavi and family! Your RSVP for DND The Venue, HSR Layout (8:00 PM onwards) is saved. Tap below to add Saturday, 9 January 2027 to your calendar with automatic reminders.';
 
       form.hidden = true;
       receipt.hidden = false;
